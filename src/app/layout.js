@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +24,22 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full">
+        <header className="flex flex-col items-center bg-[#f1da93] text-black">
+          <Link href='/' className="text-2xl font-bold border-b bg-[#f8c532] p-4">MPM Services</Link>
+          <p></p>
+          <Link href='/consultas' className="text-base border-b p-4"><i className="fa-solid fa-database"></i> Consultas</Link>
+          <p></p>
+          <Link href='/registros' className="text-base border-b p-4"><i className="fa-solid fa-floppy-disk"></i> Registros</Link>
+          <p></p>
+          <Link href='/servicios' className="text-base border-b p-4"><i className="fa-solid fa-table"></i> Servicios</Link>
+          <p></p>
+          <Link href='/contactos' className="text-base border-b p-4"><i className="fa-solid fa-address-book"></i> Contactos</Link>
+          <p></p>
+          <Link href='/login' className="text-base border-b p-4"><i className="fa-solid fa-arrow-right"></i> Iniciar Sesión</Link>                   
+        </header>
+        {children}
+      </body>
     </html>
   );
 }
