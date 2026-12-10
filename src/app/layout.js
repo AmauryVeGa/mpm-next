@@ -3,7 +3,7 @@ import "./globals.css";
 import Link from "next/link";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import BotonLogout from './components/logout'
-import RegistrarSW from "./componentes/swcomponente";
+import RegistrarSW from "./components/swcomponent";
 import { createClient } from "./database/server";
 
 export const instant = false;
@@ -55,6 +55,7 @@ export default async function RootLayout({ children }) {
           <Link href='/login' className="text-base border-b p-4"><i className="fa-solid fa-arrow-right"></i> Iniciar Sesión</Link>
           </>)}                   
         </header>
+        <RegistrarSW/>
         {children}
       </body>
     </html>
