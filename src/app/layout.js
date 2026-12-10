@@ -3,6 +3,7 @@ import "./globals.css";
 import Link from "next/link";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import BotonLogout from './components/logout'
+import RegistrarSW from "./componentes/swcomponente";
 import { createClient } from "./database/server";
 
 export const instant = false;
