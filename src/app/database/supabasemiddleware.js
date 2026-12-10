@@ -38,12 +38,20 @@ export async function updateSession(request) {
  
   // IMPORTANTE: No colocar código pesado entre createServerClient y la lectura del usuario/claims
   const { data: { user } } = await supabase.auth.getUser()
+
+  const protectedRoutes = [
+  '/consultas',
+  '/registros',
+  '/servicios',
+  ];
+
+  const isProtectedRoute = protectedRoutes.some((route) =>
+  request.nextUrl.pathname.startsWith(route)
+  );
  
   // Protección de rutas: Redirige a /login si no hay usuario autenticado
   if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/') &&
-    !request.nextUrl.pathname.startsWith('/auth')
+    !user && isProtectedRoute
   ) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'

@@ -10,32 +10,42 @@ const { data } = supabase.storage
     console.log(data.publicUrl);
 
 return(
-    <section className="w-full">
-    <table className="w-full border-collapse border border-gray-300">
-        <thead>
-            <tr className="bg-gray-200 text-black">
-                <th className="border p-3">Imagen</th>
-                <th className="border p-3">Marca</th>
-                <th className="border p-3">Modelo</th>
-                <th className="border p-3">Año</th>
-                <th className="border p-3">Matricula</th>
-            </tr>
-        </thead>
+    <section className="w-full max-w-sm">
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow mb-4">
 
-        <tbody>
-            <tr className="text-center">
-                <td><Image
-                src={data.publicUrl}
-                width={300}
-                height={300}
-                alt="Product"/></td> 
-                <td className="border p-3">{carros.marca}</td>
-                <td className="border p-3">{carros.modelo}</td>
-                <td className="border p-3">{carros.año}</td>
-                <td className="border p-3">{carros.matricula}</td>
-            </tr>
-        </tbody>
-    </table>
-</section>  
+                {/* Imagen del carro */}
+                <div className="relative w-full h-56">
+                    <Image
+                        src={data.publicUrl}
+                        fill
+                        alt={`${carros.marca} ${carros.modelo}`}
+                        className="object-cover"
+                    />
+                </div>
+
+                {/* Información del carro */}
+                <div className="p-5">
+
+                    <h2 className="text-xl font-bold text-gray-800 mb-2">
+                        {carros.marca} {carros.modelo}
+                    </h2>
+
+                    <div className="space-y-3 text-gray-600">
+
+                        <div className="flex justify-between">
+                            <span className="font-semibold">Año:</span>
+                            <span>{carros.año}</span>
+                        </div>
+
+                        <div className="flex justify-between">
+                            <span className="font-semibold">Matrícula:</span>
+                            <span>{carros.matricula}</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>  
 )
 }
