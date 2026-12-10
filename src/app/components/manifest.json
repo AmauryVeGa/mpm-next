@@ -1,0 +1,16 @@
+{
+  "name": "MPM",
+  "short_name": "MPP",
+  "description": "Aplicación web para MPM",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8c532",
+  "theme_color": "#f8c532",
+  "icons": [
+    {
+      "src": "../login/Camioneta.jpg",
+      "sizes": "192x192",
+      "type": "image/jpg"
+    }
+  ]
+}

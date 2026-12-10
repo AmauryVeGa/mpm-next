@@ -36,6 +36,9 @@ export default async function RootLayout({ children }) {
     >
       <body className="flex min-h-full">
         <header className="flex flex-col items-center bg-[#f1da93] text-black">
+          <head>
+          <Link rel="manifest" href="./components/manifest.json"></Link>
+          </head>
           <Link href='/' className="text-2xl font-bold border-b bg-[#f8c532] p-4">MPM Services</Link>
           <p></p>
           {user ? (
