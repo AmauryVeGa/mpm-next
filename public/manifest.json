@@ -1,6 +1,6 @@
 {
   "name": "MPM",
-  "short_name": "MPP",
+  "short_name": "MPM",
   "description": "Aplicación web para MPM",
   "start_url": "/",
   "display": "standalone",
